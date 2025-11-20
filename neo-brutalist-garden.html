@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Neo-Brutalist Garden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Pro:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --concrete: #1a1a1a;
+            --moss: #4a5c3f;
+            --sage: #8b9d83;
+            --earth: #d4c5b0;
+            --ivory: #f5f3ed;
+            --accent: #7fba00;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--concrete);
+            color: var(--ivory);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background elements */
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-element:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--moss), transparent);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--sage), transparent);
+            bottom: -5%;
+            right: -5%;
+            animation-delay: 5s;
+        }
+
+        .bg-element:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--accent), transparent);
+            top: 40%;
+            right: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Brutalist card */
+        .login-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(42, 42, 42, 0.95));
+            border: 3px solid var(--earth);
+            box-shadow:
+                12px 12px 0 var(--shadow),
+                12px 12px 0 3px var(--moss);
+            padding: 3rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Organic corner accent */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.05em;
+            animation: fadeIn 0.8s 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--sage);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeIn 0.8s 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+            animation: fadeIn 0.8s both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.6s; }
+        .form-group:nth-child(2) { animation-delay: 0.7s; }
+        .form-group:nth-child(3) { animation-delay: 0.8s; }
+
+        label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--earth);
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(245, 243, 237, 0.05);
+            border: 2px solid var(--moss);
+            border-radius: 0;
+            color: var(--ivory);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+        }
+
+        input::placeholder {
+            color: var(--sage);
+            opacity: 0.6;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            background: rgba(245, 243, 237, 0.08);
+            transform: translateX(4px);
+            box-shadow: -4px 4px 0 var(--moss);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            animation: fadeIn 0.8s 0.9s both;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--accent);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        a:hover::after {
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--accent);
+            border: none;
+            color: var(--concrete);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeIn 0.8s 1s both;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translate(4px, -4px);
+            box-shadow: -4px 4px 0 var(--moss);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:active {
+            transform: translate(2px, -2px);
+            box-shadow: -2px 2px 0 var(--moss);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            color: var(--sage);
+            font-size: 0.875rem;
+            animation: fadeIn 0.8s 1.1s both;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--moss), transparent);
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            animation: fadeIn 0.8s 1.2s both;
+        }
+
+        .social-btn {
+            padding: 1rem;
+            background: rgba(245, 243, 237, 0.05);
+            border: 2px solid var(--moss);
+            color: var(--ivory);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .social-btn:hover {
+            background: rgba(245, 243, 237, 0.1);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--sage);
+            font-size: 0.875rem;
+            animation: fadeIn 0.8s 1.3s both;
+        }
+
+        /* Decorative geometric shapes */
+        .geo-shape {
+            position: absolute;
+            border: 2px solid var(--moss);
+            opacity: 0.3;
+            animation: rotate 30s linear infinite;
+        }
+
+        .geo-shape:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .geo-shape:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 5s;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .login-card {
+                padding: 2rem;
+                box-shadow:
+                    8px 8px 0 var(--shadow),
+                    8px 8px 0 3px var(--moss);
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="bg-element"></div>
+    <div class="bg-element"></div>
+    <div class="bg-element"></div>
+
+    <!-- Decorative geometric shapes -->
+    <div class="geo-shape"></div>
+    <div class="geo-shape"></div>
+
+    <div class="container">
+        <div class="login-card">
+            <h1 class="logo">GREENHOUSE</h1>
+            <p class="subtitle">A space for growth</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="your@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div class="remember-forgot">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember">
+                        <label for="remember" style="margin: 0; text-transform: none; font-family: 'Crimson Pro', serif; font-size: 0.875rem; letter-spacing: normal;">Remember me</label>
+                    </div>
+                    <a href="#forgot">Forgot password?</a>
+                </div>
+
+                <button type="submit">Enter</button>
+            </form>
+
+            <div class="divider">Or continue with</div>
+
+            <div class="social-login">
+                <button class="social-btn" type="button">GitHub</button>
+                <button class="social-btn" type="button">Google</button>
+            </div>
+
+            <p class="footer">
+                Don't have an account? <a href="#signup">Create one</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and interaction
+        const form = document.querySelector('form');
+        const inputs = document.querySelectorAll('input[type="email"], input[type="password"]');
+
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateX(8px)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Add loading state
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = 'Entering...';
+            button.style.opacity = '0.7';
+            button.disabled = true;
+
+            // Simulate authentication
+            setTimeout(() => {
+                button.textContent = '✓ Success';
+                button.style.background = 'var(--moss)';
+
+                setTimeout(() => {
+                    // Reset for demo
+                    button.textContent = originalText;
+                    button.style.opacity = '1';
+                    button.style.background = 'var(--accent)';
+                    button.disabled = false;
+                }, 1500);
+            }, 1500);
+        });
+
+        // Social button interactions
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.textContent;
+                this.textContent = `Connecting to ${provider}...`;
+                this.style.opacity = '0.7';
+
+                setTimeout(() => {
+                    this.textContent = provider;
+                    this.style.opacity = '1';
+                }, 2000);
+            });
+        });
+
+        // Custom cursor effect (optional enhancement)
+        let cursor = null;
+
+        if (window.matchMedia('(pointer: fine)').matches) {
+            cursor = document.createElement('div');
+            cursor.style.cssText = `
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                border: 2px solid var(--accent);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.15s ease-out;
+                mix-blend-mode: difference;
+            `;
+            document.body.appendChild(cursor);
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+            });
+
+            // Expand cursor on interactive elements
+            const interactives = document.querySelectorAll('button, a, input');
+            interactives.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(1.5)';
+                    cursor.style.borderColor = 'var(--ivory)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursor.style.borderColor = 'var(--accent)';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

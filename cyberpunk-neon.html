@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON GRID // CYBERPUNK INTERFACE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff006e;
+            --neon-cyan: #00f5ff;
+            --neon-purple: #b700ff;
+            --electric-blue: #0066ff;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --grid-color: rgba(0, 245, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--neon-cyan);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15) 0px,
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanlines 10s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        /* Grid Background */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: -1px -1px;
+            pointer-events: none;
+            z-index: 1;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glitch Text Effect */
+        @keyframes glitch {
+            0% {
+                text-shadow:
+                    2px 2px var(--neon-pink),
+                    -2px -2px var(--neon-cyan);
+            }
+            25% {
+                text-shadow:
+                    -2px 2px var(--neon-purple),
+                    2px -2px var(--electric-blue);
+            }
+            50% {
+                text-shadow:
+                    2px -2px var(--neon-cyan),
+                    -2px 2px var(--neon-pink);
+            }
+            75% {
+                text-shadow:
+                    -2px -2px var(--electric-blue),
+                    2px 2px var(--neon-purple);
+            }
+            100% {
+                text-shadow:
+                    2px 2px var(--neon-pink),
+                    -2px -2px var(--neon-cyan);
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            animation: glitch 3s infinite;
+        }
+
+        h1::before {
+            content: 'NEON GRID';
+            position: absolute;
+            top: 0;
+            left: 2px;
+            color: var(--neon-pink);
+            opacity: 0.8;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            animation: glitch-clip 2s infinite;
+        }
+
+        @keyframes glitch-clip {
+            0% { clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%); }
+            10% { clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); }
+            20% { clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%); }
+            30% { clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%); }
+            40% { clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%); }
+            50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: var(--neon-purple);
+            margin-top: 10px;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            color: var(--neon-cyan);
+            padding: 12px 28px;
+            border: 2px solid var(--neon-cyan);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            color: var(--dark-bg);
+            background: var(--neon-cyan);
+            box-shadow:
+                0 0 20px var(--neon-cyan),
+                inset 0 0 20px rgba(0, 245, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* Card Component */
+        .card {
+            background: rgba(10, 10, 15, 0.8);
+            border: 2px solid var(--neon-purple);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 10px 40px rgba(255, 0, 110, 0.3),
+                0 0 80px rgba(0, 245, 255, 0.2);
+        }
+
+        .card-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-pink);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .card-content {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* Login Form */
+        .login-form {
+            background: rgba(5, 5, 8, 0.9);
+            border: 3px solid var(--neon-cyan);
+            padding: 50px;
+            max-width: 500px;
+            margin: 0 auto 60px;
+            clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);
+            box-shadow:
+                0 0 50px rgba(0, 245, 255, 0.3),
+                inset 0 0 50px rgba(0, 245, 255, 0.05);
+            position: relative;
+            backdrop-filter: blur(20px);
+        }
+
+        .login-form::after {
+            content: 'SECURE ACCESS';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--dark-bg);
+            padding: 5px 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        input:focus {
+            border-color: var(--neon-pink);
+            box-shadow:
+                0 0 20px rgba(255, 0, 110, 0.4),
+                inset 0 0 20px rgba(255, 0, 110, 0.1);
+        }
+
+        input::placeholder {
+            color: rgba(0, 245, 255, 0.4);
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Orbitron', sans-serif;
+            padding: 15px 40px;
+            border: 3px solid var(--neon-pink);
+            background: transparent;
+            color: var(--neon-pink);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+        }
+
+        .btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .btn:hover {
+            color: var(--dark-bg);
+            box-shadow:
+                0 0 30px var(--neon-pink),
+                inset 0 0 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Data Table */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 60px;
+            border: 2px solid var(--electric-blue);
+            background: rgba(5, 5, 8, 0.8);
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        thead {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(0, 245, 255, 0.2));
+        }
+
+        th {
+            padding: 20px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid var(--neon-cyan);
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 18px 20px;
+            color: #ccc;
+            border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+            font-size: 1.05rem;
+        }
+
+        tr:hover {
+            background: rgba(0, 245, 255, 0.05);
+        }
+
+        .status {
+            padding: 5px 15px;
+            border-radius: 3px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .status.active {
+            background: rgba(0, 245, 255, 0.2);
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+        }
+
+        .status.pending {
+            background: rgba(183, 0, 255, 0.2);
+            color: var(--neon-purple);
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 10px rgba(183, 0, 255, 0.3);
+        }
+
+        .status.error {
+            background: rgba(255, 0, 110, 0.2);
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+        }
+
+        /* Progress Bars */
+        .progress-section {
+            margin-bottom: 60px;
+        }
+
+        .progress-item {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+        }
+
+        .progress-bar-container {
+            height: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-purple);
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+            position: relative;
+            transition: width 1s ease;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Holographic Effect */
+        .holo-card {
+            background: linear-gradient(135deg,
+                rgba(255, 0, 110, 0.1) 0%,
+                rgba(0, 245, 255, 0.1) 50%,
+                rgba(183, 0, 255, 0.1) 100%);
+            border: 2px solid;
+            border-image: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple)) 1;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px);
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.1) 45%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.1) 55%,
+                transparent 60%);
+            animation: holoRotate 6s linear infinite;
+        }
+
+        @keyframes holoRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .holo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Corner Accents */
+        .corner-accent {
+            position: relative;
+        }
+
+        .corner-accent::before,
+        .corner-accent::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--neon-cyan);
+        }
+
+        .corner-accent::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-accent::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .login-form {
+                padding: 30px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Additional UI Elements */
+        .cyber-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            margin: 60px 0;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .notification {
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--neon-pink);
+            background: rgba(255, 0, 110, 0.1);
+            color: var(--neon-pink);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NEON GRID</h1>
+            <p class="tagline">// CYBERPUNK INTERFACE SYSTEM v2.77 //</p>
+        </header>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#systems">Systems</a>
+            <a href="#network">Network</a>
+            <a href="#data">Data</a>
+            <a href="#security">Security</a>
+        </nav>
+
+        <div class="login-form corner-accent">
+            <form>
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" placeholder="Enter neural link ID...">
+                </div>
+                <div class="form-group">
+                    <label>Access Code</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Bio-Signature</label>
+                    <input type="email" placeholder="signature@neongrid.net">
+                </div>
+                <button type="submit" class="btn btn-full">
+                    <span>ESTABLISH CONNECTION</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="cyber-divider"></div>
+
+        <div class="holo-card float">
+            <p class="holo-text">HOLOGRAPHIC DATA STREAM ACTIVE</p>
+        </div>
+
+        <div class="notification">
+            ⚠ SYSTEM ALERT: Neural link bandwidth at 87% capacity. Optimize data flow recommended.
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">Neural Processing</div>
+                <div class="card-content">
+                    Advanced quantum processing cores running at maximum efficiency.
+                    Real-time data streams analyzed through multi-dimensional matrices.
+                    Cognitive enhancement protocols active.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Security Matrix</div>
+                <div class="card-content">
+                    Multi-layer encryption protocols protecting all data channels.
+                    Biometric authentication systems online. Zero-trust architecture
+                    maintaining perimeter integrity.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Network Status</div>
+                <div class="card-content">
+                    Distributed mesh network spanning 847 nodes across megacity sectors.
+                    Latency optimized to sub-millisecond response times. Dark fiber
+                    connections maintaining bandwidth superiority.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Data Analytics</div>
+                <div class="card-content">
+                    Machine learning algorithms processing petabytes of sensor data.
+                    Predictive models achieving 94.7% accuracy. Real-time pattern
+                    recognition across all operational domains.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Quantum Core</div>
+                <div class="card-content">
+                    Entangled particle systems maintaining coherence for advanced
+                    computation. Superposition states enabling parallel processing
+                    across infinite dimensions simultaneously.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">System Override</div>
+                <div class="card-content">
+                    Emergency protocols ready for deployment. Failsafe mechanisms
+                    armed and monitoring critical thresholds. Manual control
+                    interfaces accessible for direct intervention.
+                </div>
+            </div>
+        </div>
+
+        <div class="cyber-divider"></div>
+
+        <div class="progress-section">
+            <h2 class="card-header" style="text-align: center; margin-bottom: 40px;">SYSTEM RESOURCES</h2>
+
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>CPU UTILIZATION</span>
+                    <span>87%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 87%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>MEMORY ALLOCATION</span>
+                    <span>62%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 62%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>NETWORK BANDWIDTH</span>
+                    <span>94%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 94%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>QUANTUM COHERENCE</span>
+                    <span>78%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 78%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-label">
+                    <span>NEURAL SYNC RATE</span>
+                    <span>99%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 99%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cyber-divider"></div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NODE ID</th>
+                        <th>SECTOR</th>
+                        <th>STATUS</th>
+                        <th>LATENCY</th>
+                        <th>SECURITY LEVEL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#NG-0041</td>
+                        <td>Central District</td>
+                        <td><span class="status active">ACTIVE</span></td>
+                        <td>0.4ms</td>
+                        <td>MAXIMUM</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0127</td>
+                        <td>Industrial Zone</td>
+                        <td><span class="status active">ACTIVE</span></td>
+                        <td>0.7ms</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0283</td>
+                        <td>Residential Block</td>
+                        <td><span class="status pending">PENDING</span></td>
+                        <td>1.2ms</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0394</td>
+                        <td>Corporate Towers</td>
+                        <td><span class="status active">ACTIVE</span></td>
+                        <td>0.3ms</td>
+                        <td>MAXIMUM</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0456</td>
+                        <td>Underground Market</td>
+                        <td><span class="status error">ERROR</span></td>
+                        <td>5.8ms</td>
+                        <td>COMPROMISED</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0512</td>
+                        <td>Harbor District</td>
+                        <td><span class="status active">ACTIVE</span></td>
+                        <td>0.9ms</td>
+                        <td>HIGH</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0689</td>
+                        <td>Tech Campus</td>
+                        <td><span class="status active">ACTIVE</span></td>
+                        <td>0.2ms</td>
+                        <td>MAXIMUM</td>
+                    </tr>
+                    <tr>
+                        <td>#NG-0741</td>
+                        <td>Entertainment Sector</td>
+                        <td><span class="status pending">PENDING</span></td>
+                        <td>1.5ms</td>
+                        <td>MEDIUM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cyber-divider"></div>
+
+        <div style="text-align: center; margin: 60px 0;">
+            <button class="btn" style="margin: 10px;">
+                <span>DEPLOY SYSTEMS</span>
+            </button>
+            <button class="btn" style="margin: 10px; border-color: var(--neon-cyan); color: var(--neon-cyan);">
+                <span>RUN DIAGNOSTICS</span>
+            </button>
+            <button class="btn" style="margin: 10px; border-color: var(--neon-purple); color: var(--neon-purple);">
+                <span>EMERGENCY PROTOCOL</span>
+            </button>
+        </div>
+
+        <div class="notification" style="border-left-color: var(--neon-cyan); background: rgba(0, 245, 255, 0.1); color: var(--neon-cyan);">
+            ✓ SYSTEM MESSAGE: All critical systems operational. Neural link stability at optimal levels.
+        </div>
+    </div>
+
+    <script>
+        // Animate progress bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+
+            // Add random glitch effect to title
+            const title = document.querySelector('h1');
+            setInterval(() => {
+                if (Math.random() > 0.95) {
+                    title.style.transform = `translate(${Math.random() * 4 - 2}px, ${Math.random() * 4 - 2}px)`;
+                    setTimeout(() => {
+                        title.style.transform = 'translate(0, 0)';
+                    }, 50);
+                }
+            }, 100);
+
+            // Simulate data updates
+            const statuses = document.querySelectorAll('.status');
+            setInterval(() => {
+                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                randomStatus.style.opacity = '0.5';
+                setTimeout(() => {
+                    randomStatus.style.opacity = '1';
+                }, 200);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

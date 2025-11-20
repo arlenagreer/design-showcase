@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Showcase — Frontend Design Samples</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-light: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-1: #ff006e;
+            --accent-2: #00f5ff;
+            --accent-3: #ffbe0b;
+            --accent-4: #8338ec;
+            --accent-5: #3a86ff;
+            --accent-6: #06ffa5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 245, 255, 0.1), transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(131, 56, 236, 0.1), transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeDown 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 8s ease infinite;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--accent-2);
+            opacity: 0.8;
+        }
+
+        /* Design Grid */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Design Card */
+        .design-card {
+            position: relative;
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .design-card:nth-child(1) {
+            animation-delay: 0.1s;
+            --card-accent: var(--accent-6);
+        }
+        .design-card:nth-child(2) {
+            animation-delay: 0.2s;
+            --card-accent: var(--accent-3);
+        }
+        .design-card:nth-child(3) {
+            animation-delay: 0.3s;
+            --card-accent: var(--accent-5);
+        }
+        .design-card:nth-child(4) {
+            animation-delay: 0.4s;
+            --card-accent: var(--accent-2);
+        }
+        .design-card:nth-child(5) {
+            animation-delay: 0.5s;
+            --card-accent: var(--accent-1);
+        }
+        .design-card:nth-child(6) {
+            animation-delay: 0.6s;
+            --card-accent: var(--accent-4);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .design-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--card-accent);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px var(--card-accent);
+        }
+
+        .design-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--card-accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .design-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .card-header {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            overflow: hidden;
+        }
+
+        /* Unique visual identifiers */
+        .card-header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.6;
+            transition: all 0.4s;
+        }
+
+        .design-card:nth-child(1) .card-header::after {
+            background:
+                linear-gradient(45deg, transparent 48%, var(--accent-6) 48%, var(--accent-6) 52%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, var(--accent-6) 48%, var(--accent-6) 52%, transparent 52%);
+            background-size: 30px 30px;
+        }
+
+        .design-card:nth-child(2) .card-header::after {
+            background:
+                radial-gradient(circle, var(--accent-3) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .design-card:nth-child(3) .card-header::after {
+            background:
+                linear-gradient(90deg, transparent 48%, var(--accent-5) 48%, var(--accent-5) 52%, transparent 52%),
+                linear-gradient(0deg, transparent 48%, var(--accent-5) 48%, var(--accent-5) 52%, transparent 52%);
+            background-size: 40px 40px;
+        }
+
+        .design-card:nth-child(4) .card-header::after {
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, var(--accent-2) 2px, var(--accent-2) 4px);
+        }
+
+        .design-card:nth-child(5) .card-header::after {
+            background:
+                conic-gradient(from 45deg, var(--accent-1) 0deg 90deg, transparent 90deg 180deg, var(--accent-1) 180deg 270deg, transparent 270deg);
+            background-size: 40px 40px;
+        }
+
+        .design-card:nth-child(6) .card-header::after {
+            background:
+                linear-gradient(30deg, var(--accent-4) 12%, transparent 12.5%, transparent 87%, var(--accent-4) 87.5%, var(--accent-4)),
+                linear-gradient(150deg, var(--accent-4) 12%, transparent 12.5%, transparent 87%, var(--accent-4) 87.5%, var(--accent-4));
+            background-size: 20px 35px;
+        }
+
+        .design-card:hover .card-header::after {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .card-icon {
+            position: relative;
+            z-index: 2;
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--card-accent);
+        }
+
+        .card-description {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeUp 1s 0.7s both;
+        }
+
+        footer a {
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--accent-1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .design-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .card-header {
+                height: 160px;
+            }
+        }
+
+        /* Loading state */
+        .design-card.loading {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Click indicator */
+        .click-hint {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 4px;
+            color: var(--card-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .design-card:hover .click-hint {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Design Showcase</h1>
+            <p class="subtitle">Explore distinctive frontend design samples</p>
+            <p class="count">[6 unique aesthetic directions]</p>
+        </header>
+
+        <div class="design-grid">
+            <!-- Neo-Brutalist Garden -->
+            <a href="neo-brutalist-garden.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">🌿</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Neo-Brutalist Garden</h2>
+                    <p class="card-description">
+                        Raw concrete architecture meets botanical greenhouse. Geometric brutalism with organic flowing elements, earthy greens, and stark contrasts.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">brutalism</span>
+                        <span class="tag">organic</span>
+                        <span class="tag">geometric</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Cyberpunk Neon -->
+            <a href="cyberpunk-neon.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Cyberpunk Neon City</h2>
+                    <p class="card-description">
+                        Dark futuristic dystopia with electric neon colors. Angular typography, glitch effects, holographic overlays, and pulsing grid backgrounds.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">cyberpunk</span>
+                        <span class="tag">neon</span>
+                        <span class="tag">futuristic</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Art Deco Luxury -->
+            <a href="art-deco-luxury.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">◆</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Art Deco Luxury</h2>
+                    <p class="card-description">
+                        1920s Gatsby-era glamour with geometric patterns and gold accents. Symmetrical layouts, fan motifs, stepped forms, and refined elegance.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">art-deco</span>
+                        <span class="tag">luxury</span>
+                        <span class="tag">geometric</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Retro Terminal -->
+            <a href="retro-terminal.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">▓</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Retro Terminal</h2>
+                    <p class="card-description">
+                        1980s computer terminal with authentic phosphor green CRT display. Scanlines, monospace fonts, ASCII art, and nostalgic DOS aesthetics.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">retro</span>
+                        <span class="tag">terminal</span>
+                        <span class="tag">monochrome</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Maximalist Pop Art -->
+            <a href="maximalist-pop.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">💥</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Maximalist Pop Art</h2>
+                    <p class="card-description">
+                        Bold, chaotic, and playful with explosive colors. Comic book aesthetics, halftone patterns, heavy display fonts, and high-energy chaos.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">maximalist</span>
+                        <span class="tag">pop-art</span>
+                        <span class="tag">vibrant</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Organic Minimalist -->
+            <a href="organic-minimalist.html" class="design-card" style="text-decoration: none; color: inherit;">
+                <div class="click-hint">VIEW →</div>
+                <div class="card-header">
+                    <div class="card-icon">🍃</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">Organic Minimalist</h2>
+                    <p class="card-description">
+                        Natural, flowing, zen-inspired with soft earth tones. Generous whitespace, subtle shadows, nature-inspired shapes, and calm sophistication.
+                    </p>
+                    <div class="card-tags">
+                        <span class="tag">minimalist</span>
+                        <span class="tag">organic</span>
+                        <span class="tag">zen</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <p>Created with the <strong>frontend-design</strong> skill</p>
+            <p style="margin-top: 0.5rem; opacity: 0.6;">Each design represents a distinct aesthetic direction with unique visual identity</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth loading transitions
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.design-card');
+
+            cards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Add loading state
+                    this.classList.add('loading');
+                    this.style.opacity = '0.5';
+
+                    // Create loading indicator
+                    const loadingText = document.createElement('div');
+                    loadingText.style.cssText = `
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        font-family: 'JetBrains Mono', monospace;
+                        color: var(--card-accent);
+                        font-size: 0.875rem;
+                        z-index: 100;
+                    `;
+                    loadingText.textContent = 'LOADING...';
+                    this.style.position = 'relative';
+                    this.appendChild(loadingText);
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key >= '1' && e.key <= '6') {
+                    const index = parseInt(e.key) - 1;
+                    if (cards[index]) {
+                        cards[index].click();
+                    }
+                }
+            });
+        });
+
+        // Console easter egg
+        console.log('%c🎨 Design Showcase', 'font-size: 20px; font-weight: bold; color: #ff006e;');
+        console.log('%cKeyboard shortcuts: Press 1-6 to view designs', 'color: #00f5ff;');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gatsby Club - Art Deco Luxury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Poiret+One&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --deep-blue: #0A1628;
+            --midnight: #1A2332;
+            --navy: #2C3E5A;
+            --cream: #F5F3ED;
+            --black: #000000;
+            --pearl: #E8E4D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--deep-blue);
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Geometric Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, var(--deep-blue) 0%, rgba(10, 22, 40, 0.95) 100%);
+            border-bottom: 3px solid var(--gold);
+            padding: 1.5rem 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--dark-gold) 20%,
+                var(--gold) 50%,
+                var(--dark-gold) 80%,
+                transparent 100%);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            letter-spacing: 0.2em;
+            position: relative;
+        }
+
+        .logo::before,
+        .logo::after {
+            content: '◆';
+            position: absolute;
+            color: var(--gold);
+            font-size: 0.6em;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .logo::before {
+            left: -30px;
+        }
+
+        .logo::after {
+            right: -30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Poiret One', cursive;
+            color: var(--pearl);
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            position: relative;
+            z-index: 2;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'Poiret One', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--pearl);
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative Lines */
+        .decorative-line {
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+            content: '◆';
+            position: absolute;
+            color: var(--gold);
+            font-size: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .decorative-line::before {
+            left: -20px;
+        }
+
+        .decorative-line::after {
+            right: -20px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Form */
+        .login-section {
+            display: flex;
+            justify-content: center;
+            padding: 4rem 2rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-blue) 100%);
+            border: 3px solid var(--gold);
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow:
+                0 0 0 1px rgba(212, 175, 55, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(212, 175, 55, 0.1);
+            clip-path: polygon(
+                20px 0, calc(100% - 20px) 0, 100% 20px,
+                100% calc(100% - 20px), calc(100% - 20px) 100%,
+                20px 100%, 0 calc(100% - 20px), 0 20px
+            );
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold), var(--gold));
+            z-index: -1;
+            clip-path: polygon(
+                20px 0, calc(100% - 20px) 0, 100% 20px,
+                100% calc(100% - 20px), calc(100% - 20px) 100%,
+                20px 100%, 0 calc(100% - 20px), 0 20px
+            );
+        }
+
+        .login-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.15em;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            font-family: 'Poiret One', cursive;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--pearl);
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(26, 35, 50, 0.5);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(26, 35, 50, 0.8);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 100%);
+            border: none;
+            color: var(--deep-blue);
+            font-family: 'Poiret One', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            font-weight: 600;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 0.15em;
+            position: relative;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--navy) 100%);
+            border: 2px solid var(--gold);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            clip-path: polygon(
+                0 0, calc(100% - 30px) 0, 100% 30px,
+                100% 100%, 30px 100%, 0 calc(100% - 30px)
+            );
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--gold);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--gold);
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--pearl);
+        }
+
+        /* Profile Cards */
+        .profiles-section {
+            padding: 4rem 0;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .profile-card {
+            background: var(--midnight);
+            border: 3px solid var(--gold);
+            padding: 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(
+                30px 0, calc(100% - 30px) 0, 100% 30px,
+                100% calc(100% - 30px), calc(100% - 30px) 100%,
+                30px 100%, 0 calc(100% - 30px), 0 30px
+            );
+            transition: all 0.4s ease;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--midnight) 100%);
+            padding: 3rem 2rem 2rem;
+            position: relative;
+        }
+
+        .profile-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--deep-blue);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .profile-title {
+            font-family: 'Poiret One', cursive;
+            font-size: 1rem;
+            color: var(--pearl);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .profile-body {
+            padding: 2rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-family: 'Poiret One', cursive;
+            font-size: 0.9rem;
+            color: var(--pearl);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .profile-bio {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--pearl);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-secondary {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Poiret One', cursive;
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--deep-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(26, 35, 50, 0.3) 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: var(--midnight);
+            border-left: 5px solid var(--gold);
+            padding: 2.5rem;
+            position: relative;
+            clip-path: polygon(0 20px, 20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.2);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--pearl);
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-role {
+            font-family: 'Poiret One', cursive;
+            font-size: 0.9rem;
+            color: var(--pearl);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 3px solid var(--gold);
+            padding: 3rem 0;
+            margin-top: 6rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--dark-gold) 20%,
+                var(--gold) 50%,
+                var(--dark-gold) 80%,
+                transparent 100%);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-text {
+            font-family: 'Poiret One', cursive;
+            color: var(--pearl);
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(245, 243, 237, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        /* Animations */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .cards-grid,
+            .profiles-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInScroll 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScroll {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">GATSBY</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#members">Members</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="hero-title">THE GATSBY CLUB</h1>
+        <div class="decorative-line"></div>
+        <p class="hero-subtitle">Where Elegance Meets Excellence</p>
+    </section>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="login-card">
+            <h2>Member Access</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary">Enter</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services Cards -->
+    <section class="cards-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="decorative-line"></div>
+            <div class="cards-grid">
+                <div class="card fade-in stagger-1">
+                    <span class="card-icon">◆</span>
+                    <h3>Exclusive Events</h3>
+                    <p>Experience the finest soirées, galas, and celebrations in the city's most prestigious venues.</p>
+                </div>
+                <div class="card fade-in stagger-2">
+                    <span class="card-icon">◆</span>
+                    <h3>Private Dining</h3>
+                    <p>Indulge in exquisite cuisine prepared by world-renowned chefs in an atmosphere of refined luxury.</p>
+                </div>
+                <div class="card fade-in stagger-3">
+                    <span class="card-icon">◆</span>
+                    <h3>Concierge Services</h3>
+                    <p>Our dedicated team ensures every detail of your experience exceeds the highest expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Cards -->
+    <section class="profiles-section" id="members">
+        <div class="container">
+            <h2 class="section-title">Distinguished Members</h2>
+            <div class="decorative-line"></div>
+            <div class="profiles-grid">
+                <div class="profile-card fade-in stagger-1">
+                    <div class="profile-header">
+                        <div class="profile-avatar">JG</div>
+                        <h3 class="profile-name">Jay Gatsby</h3>
+                        <p class="profile-title">Founding Member</p>
+                    </div>
+                    <div class="profile-body">
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">127</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Years</span>
+                            </div>
+                        </div>
+                        <p class="profile-bio">A connoisseur of the finest things in life, dedicated to creating unforgettable experiences.</p>
+                        <button class="btn-secondary">View Profile</button>
+                    </div>
+                </div>
+                <div class="profile-card fade-in stagger-2">
+                    <div class="profile-header">
+                        <div class="profile-avatar">DB</div>
+                        <h3 class="profile-name">Daisy Buchanan</h3>
+                        <p class="profile-title">Elite Member</p>
+                    </div>
+                    <div class="profile-body">
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">89</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">3</span>
+                                <span class="stat-label">Years</span>
+                            </div>
+                        </div>
+                        <p class="profile-bio">Bringing grace and sophistication to every gathering with timeless elegance.</p>
+                        <button class="btn-secondary">View Profile</button>
+                    </div>
+                </div>
+                <div class="profile-card fade-in stagger-3">
+                    <div class="profile-header">
+                        <div class="profile-avatar">NC</div>
+                        <h3 class="profile-name">Nick Carraway</h3>
+                        <p class="profile-title">Premier Member</p>
+                    </div>
+                    <div class="profile-body">
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">56</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">2</span>
+                                <span class="stat-label">Years</span>
+                            </div>
+                        </div>
+                        <p class="profile-bio">An observer of excellence, appreciating the finer details of refined society.</p>
+                        <button class="btn-secondary">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Member Testimonials</h2>
+            <div class="decorative-line"></div>
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in stagger-1">
+                    <p class="testimonial-text">The Gatsby Club has redefined what it means to experience true luxury. Every event is a masterpiece of elegance and sophistication.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">TB</div>
+                        <div class="author-info">
+                            <div class="author-name">Thomas Baker</div>
+                            <div class="author-role">Member Since 2019</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial fade-in stagger-2">
+                    <p class="testimonial-text">From the impeccable service to the extraordinary attention to detail, the Gatsby Club exceeds every expectation. A truly unparalleled experience.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EP</div>
+                        <div class="author-info">
+                            <div class="author-name">Elizabeth Parker</div>
+                            <div class="author-role">Member Since 2020</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">GATSBY</div>
+            <p class="footer-text">Where Every Moment is Golden</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">◆</a>
+                <a href="#" title="Instagram">◆</a>
+                <a href="#" title="Twitter">◆</a>
+                <a href="#" title="LinkedIn">◆</a>
+            </div>
+            <div class="decorative-line"></div>
+            <p class="copyright">© 2025 The Gatsby Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Welcome to The Gatsby Club!');
+        });
+    </script>
+</body>
+</html>
